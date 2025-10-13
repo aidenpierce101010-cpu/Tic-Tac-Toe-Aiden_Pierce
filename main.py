@@ -1,5 +1,5 @@
 from game import TicTacToeGame
-from player import Player, AIRandomPlayer
+from player import Player, AIRandomPlayer, PeekAheadAIPlayer
 
 #print("Checking Board for X!")
 #print(check_win("O"))
@@ -9,7 +9,7 @@ def main():
   game = TicTacToeGame()
   players = [
     Player("X"),
-    AIRandomPlayer("O")
+    PeekAheadAIPlayer("O")
   ]
   
   

@@ -1,5 +1,7 @@
+import time
 from game import TicTacToeGame
 import random
+from copy import deepcopy
 
 class Player:
     def __init__(self, mark):
@@ -26,3 +28,30 @@ class AIRandomPlayer:
         row, col = random.choice(available_spaces)
         
         return(row, col)
+    
+class PeekAheadAIPlayer(Player):
+    def __init__(self, mark):
+        super().__init__(mark)
+    #def print_mood(self):
+        #print("Shhhh...I'm looking into your brain to figure out your future moves")
+        #time.sleep(1)
+    def get_move(self, game):
+        available_spaces = game.get_available_spaces()
+        for row, col in available_spaces:
+            future_game = TicTacToeGame()
+            future_game.board = deepcopy(game.board)
+            future_game.board[row][col] = self.mark
+            if future_game.check_win(self.mark):
+                return row, col
+
+        opposite_mark = 'X' if self.mark == 'O' else 'O'
+
+        for row, col in available_spaces:
+            future_game = TicTacToeGame()
+            future_game.board = deepcopy(game.board)
+            future_game.board[row][col] = opposite_mark
+            if future_game.check_win(opposite_mark):
+                return(row, col)
+            
+        row, col = random.choice(available_spaces)
+        return (row, col)
