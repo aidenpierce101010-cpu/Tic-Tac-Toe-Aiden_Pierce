@@ -74,3 +74,9 @@ class TicTacToeGame:
             if test_marks.count(mark) == 3:
                 return True
         return False
+    
+    def check_tie(self):
+        if self.get_available_spaces() == []:
+            return True
+        else:
+            return False
